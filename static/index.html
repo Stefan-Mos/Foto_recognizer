@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Sorter</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=2" />
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🐾 AI Image Sorter</h1>
+                <p>Upload a folder of images and download a ZIP with the pictures sorted into categories.</p>
+            </div>
+            <div style="margin-top: 16px;">
+            <button id="loginNavBtn" class="btn btn-secondary">
+                Go to Login
+            </button>
+        </div>
+        </header>
+
+        <main class="main">
+            <section class="upload-section">
+                <div class="upload-box" id="uploadBox" tabindex="0" role="button" aria-label="Choose folder of images">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+
+                    <h2>Select an image folder</h2>
+                    <p>Click here to choose a folder. You can also drag image files onto this area.</p>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        hidden
+                        multiple
+                        webkitdirectory
+                        directory
+                        accept="image/*"
+                    />
+                </div>
+
+                <div class="button-row">
+                    <button id="uploadBtn" class="btn btn-primary" disabled>
+                        <span class="btn-text">Upload &amp; Sort</span>
+                        <span class="btn-spinner" style="display: none;"></span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-container">
+                    <p class="progress-label">Processing your images...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p class="progress-text">Please wait while the server sorts your pictures.</p>
+                </div>
+            </section>
+
+            <section class="files-section">
+                <div class="files-container">
+                    <div class="files-header">
+                        <h2>Selected Images</h2>
+                        <p id="fileCount" class="file-count">No files selected yet</p>
+                    </div>
+                    <div class="files-list" id="filesList">
+                        <p class="empty-state">No images selected yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <h2>✅ Images Sorted Successfully</h2>
+                    <p class="results-text">Your pictures were processed and prepared for download.</p>
+
+                    <div class="categories">
+                        <div class="category-badge">🐱 Cats</div>
+                        <div class="category-badge">🐕 Dogs</div>
+                        <div class="category-badge">🐴 Horses</div>
+                    </div>
+
+                    <button id="downloadBtn" class="btn btn-success">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span class="btn-text">Download Sorted Images (ZIP)</span>
+                        <span class="btn-spinner" style="display: none;"></span>
+                    </button>
+                </div>
+            </section>
+            <section class="files-section">
+                <div class="files-container">
+                    <h2>My Saved Projects</h2>
+                    <div id="projectsList">
+                        <p class="empty-state">No saved projects yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-container">
+                    <h2>⚠️ Something went wrong</h2>
+                    <p class="error-text" id="errorText"></p>
+                    <button id="resetBtn" class="btn btn-secondary">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by TensorFlow • Upload a folder, sort your images, download a ZIP</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js?v=2"></script>
+</body>
+</html>

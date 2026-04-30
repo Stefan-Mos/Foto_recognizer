@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+uploads/
+output/
+
+*.zip
+users.db
+
+.env

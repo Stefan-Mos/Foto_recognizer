@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - AI Image Sorter</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=3" />
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🔐 Login</h1>
+                <p>Sign in to access the image sorter.</p>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="files-section">
+                <div class="files-container auth-card">
+                    <h2>Account Login</h2>
+                    <form id="loginForm" class="auth-form">
+                        <label class="auth-label" for="username">Username</label>
+                        <input class="auth-input" id="username" name="username" type="text" required />
+
+                        <label class="auth-label" for="password">Password</label>
+                        <input class="auth-input" id="password" name="password" type="password" required />
+
+                        <button id="loginBtn" class="btn btn-primary" type="submit">
+                            <span class="btn-text">Log In</span>
+                            <span class="btn-spinner" style="display:none;"></span>
+                        </button>
+                    </form>
+                    <hr style="margin: 24px 0;">
+
+                    <h2>Create Account</h2>
+
+                    <form id="signupForm" class="auth-form">
+                        <label class="auth-label" for="signupUsername">Username</label>
+                        <input class="auth-input" id="signupUsername" name="username" type="text" required />
+
+                        <label class="auth-label" for="signupPassword">Password</label>
+                        <input class="auth-input" id="signupPassword" name="password" type="password" required />
+
+                        <button id="signupBtn" class="btn btn-success" type="submit">
+                            <span class="btn-text">Sign Up</span>
+                            <span class="btn-spinner" style="display:none;"></span>
+                        </button>
+                    </form>
+
+<p id="signupMessage" class="error-text" style="display:none; margin-top: 16px;"></p>
+
+                    <p id="loginError" class="error-text" style="display:none; margin-top: 16px;"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>AI Image Sorter</p>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const loginBtn = document.getElementById("loginBtn");
+        const loginError = document.getElementById("loginError");
+        
+
+        function setButtonLoading(button, isLoading) {
+            button.disabled = isLoading;
+            const text = button.querySelector(".btn-text");
+            const spinner = button.querySelector(".btn-spinner");
+            if (text) text.style.display = isLoading ? "none" : "inline";
+            if (spinner) spinner.style.display = isLoading ? "inline-block" : "none";
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            loginError.style.display = "none";
+            loginError.textContent = "";
+
+            const formData = new FormData(form);
+
+            try {
+                setButtonLoading(loginBtn, true);
+
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    body: formData,
+                    credentials: "same-origin"
+                });
+
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch (_) {}
+
+                if (!response.ok) {
+                    throw new Error(data?.detail || "Login failed.");
+                }
+
+                window.location.href = "/";
+            } catch (error) {
+                loginError.textContent = error.message || "Login failed.";
+                loginError.style.display = "block";
+            } finally {
+                setButtonLoading(loginBtn, false);
+            }
+        });
+        const signupForm = document.getElementById("signupForm");
+        const signupBtn = document.getElementById("signupBtn");
+        const signupMessage = document.getElementById("signupMessage");
+
+        signupForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            signupMessage.style.display = "none";
+            signupMessage.textContent = "";
+
+            const formData = new FormData(signupForm);
+
+            try {
+                setButtonLoading(signupBtn, true);
+
+                const response = await fetch("/api/signup", {
+                    method: "POST",
+                    body: formData,
+                    credentials: "same-origin"
+                });
+
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch (_) {}
+
+                if (!response.ok) {
+                    throw new Error(data?.detail || "Signup failed.");
+                }
+
+                signupMessage.textContent = "Account created! You can now log in.";
+                signupMessage.style.display = "block";
+                signupForm.reset();
+
+            } catch (error) {
+                signupMessage.textContent = error.message || "Signup failed.";
+                signupMessage.style.display = "block";
+            } finally {
+                setButtonLoading(signupBtn, false);
+            }
+        });
+    </script>
+</body>
+</html>
