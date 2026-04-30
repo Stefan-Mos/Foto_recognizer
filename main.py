@@ -352,10 +352,9 @@ def download_project(project_name: str, request: Request):
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Error creating download: {str(e)}")
 
-# One-time helper route: create first admin user.
-# Remove or lock this down after you've created your account.
-@app.post("/api/create-first-user")
-def create_first_user(username: str = Form(...), password: str = Form(...)):
+
+#@app.post("/api/create-first-user")
+#def create_first_user(username: str = Form(...), password: str = Form(...)):
     conn = get_db_connection()
     try:
         count = conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()["c"]
