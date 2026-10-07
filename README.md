@@ -1,15 +1,14 @@
-# 🐾 AI Image Sorter - Animal Classification
+# AI Image Sorter - Animal Classification
 
 A web application that uses a trained CNN to automatically classify and sort your photos into **cats**, **dogs**, and **horses** categories. Upload your images and download them organized by AI predictions!
 
 ## Features
 
-✨ **Drag & Drop Upload** - Easy file selection  
-🤖 **AI-Powered Classification** - Uses TensorFlow CNN trained on animal photos  
-📦 **Batch Processing** - Upload multiple images at once  
-⬇️ **Organized Download** - Get sorted images in a ZIP file with folder structure  
-🎨 **Beautiful UI** - Modern, responsive web interface  
-⚡ **Fast Processing** - Real-time image classification  
+**Drag & Drop Upload** - Easy file selection  
+**AI-Powered Classification** - Uses TensorFlow CNN trained on animal photos  
+**Batch Processing** - Upload multiple images at once  
+**Organized Download** - Get sorted images in a ZIP file with folder structure  
+**Fast Processing** - Real-time image classification  
 
 ## Project Structure
 
